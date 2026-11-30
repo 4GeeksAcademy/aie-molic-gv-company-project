@@ -1,6 +1,6 @@
 # TASKS 002-candidate-explorer — Explorador de candidaturas
 
-- **Estado:** decisiones de arquitectura aprobadas; checklist preparado para seguimiento, pero la implementación sigue pendiente de autorización explícita.
+- **Estado:** implementación funcional completada; checks automatizados repetidos y pasados. El usuario confirma GET real HTTP 200 y aprueba visualmente claro/oscuro. EXP-T11 y EXP-T12 permanecen abiertos por evidencias manuales/integradas pendientes para `006-integration-and-validation`.
 - **Especificación:** [spec.md](spec.md)
 - **Plan técnico:** [plan.md](plan.md)
 - **Base:** `001-foundation` implementada; Next.js App Router 16, React, TypeScript strict, Tailwind 4.
@@ -76,21 +76,31 @@ No previstos por defecto: `package.json`, lockfiles, `next.config.ts`, parser/ty
 
 Mantener estos IDs sin renombrar; marcar `[x]` solo al completar y conservar las dependencias y trazabilidad indicadas en la tabla de tareas.
 
-- [ ] EXP-T01 — Baseline/Next 16 · depende de — · AC-04/05
-- [ ] EXP-T02 — Estado URL · depende de EXP-T01 · AC-03/04/05/07
-- [ ] EXP-T03 — GET y parser · depende de EXP-T01 · AC-01/04/07
-- [ ] EXP-T04 — Filtros · depende de EXP-T02 · AC-03/04/05/10
-- [ ] EXP-T05 — Lista responsive · depende de EXP-T03 · AC-02/08/10
-- [ ] EXP-T06 — Paginación · depende de EXP-T02, EXP-T03 · AC-03/04/07
-- [ ] EXP-T07 — Petición y estados · depende de EXP-T02–EXP-T06 · AC-01/05/06
-- [ ] EXP-T08 — Página y navegación · depende de EXP-T07 · AC-01/04/08/09
-- [ ] EXP-T09 — Retorno futuro · depende de EXP-T02, EXP-T08 · AC-08
-- [ ] EXP-T10 — Pruebas de query/API/carreras · depende de EXP-T02–EXP-T07 · AC-01/03–07/11
-- [ ] EXP-T11 — Responsive/accesibilidad/diseño · depende de EXP-T04–EXP-T08 · AC-06/10
-- [ ] EXP-T12 — Validación/alcance · depende de EXP-T01–EXP-T11 · AC-09/11
+- [x] EXP-T01 — Baseline/Next 16 · depende de — · AC-04/05 — guías locales Next 16 y APIs Suspense/URL revisadas; scripts/harness inspeccionados.
+- [x] EXP-T02 — Estado URL · depende de EXP-T01 · AC-03/04/05/07 — parser, serializador, normalización y retorno interno cubiertos por tests locales.
+- [x] EXP-T03 — GET y parser · depende de EXP-T01 · AC-01/04/07 — GET con `limit=20`, signal y parser observado; tests unitarios usan el parser compartido. GET reales de listado/búsqueda/estado/etapa/combinación/página devolvieron HTTP 200 y envelopes compatibles; solo se registraron estructura/cantidades, sin datos personales.
+- [x] EXP-T04 — Filtros · depende de EXP-T02 · AC-03/04/05/10 — filtros etiquetados/localizados y debounce 300 ms; test con reloj controlado demuestra el umbral exacto y cancelación/reprogramación. Filtros adaptados por breakpoints y con controles de ancho completo; aprobación visual general clara/oscura confirmada por el usuario. QA de interacción granular sigue pendiente.
+- [x] EXP-T05 — Lista responsive · depende de EXP-T03 · AC-02/08/10 — tabla desktop y tarjetas móvil, fecha/badges semánticos claros/oscuros, sin notas y detalle deshabilitado; contenedor de tabla acota scroll horizontal. Aprobación visual general clara/oscura confirmada por el usuario; no equivale a QA granular de cada viewport.
+- [x] EXP-T06 — Paginación · depende de EXP-T02, EXP-T03 · AC-03/04/07 — anterior/siguiente y metadata parseada, conserva estado URL y tamaño API fijo.
+- [x] EXP-T07 — Petición y estados · depende de EXP-T02–EXP-T06 · AC-01/05/06 — carga/error/reintento/vacíos y protección AbortController/secuencia implementados; test determinista de promesas fuera de orden confirma que una respuesta antigua no sustituye el resultado actual. Races visuales pendientes QA manual.
+- [x] EXP-T08 — Página y navegación · depende de EXP-T07 · AC-01/04/08/09 — `/` integrado con Suspense y navegación al listado real; alta/detalle siguen sin ruta y acciones deshabilitadas.
+- [x] EXP-T09 — Retorno futuro · depende de EXP-T02, EXP-T08 · AC-08 — helper valida URL interna y normaliza filtros/página; no se implementa navegación detalle.
+- [x] EXP-T10 — Pruebas de query/API/carreras · depende de EXP-T02–EXP-T07 · AC-01/03–07/11 — 11 tests pasan; cubren query/URL, parser compartido con mock de transporte, GET `limit=20`/signal, debounce 300 ms cancelable y resolución fuera de orden. GET real fueron solo lecturas; harness de datos personales no imprime ni guarda registros.
+- [ ] EXP-T11 — Responsive/accesibilidad/diseño · depende de EXP-T04–EXP-T08 · AC-06/10 — el usuario aprobó visualmente el resultado de 002 en modo claro y oscuro. Implementados breakpoints, tabla/tarjetas y badges semánticos. No hay evidencia individual de viewports concretos, teclado/foco, etiquetas/aria-busy en ejecución, lector de pantalla, contraste medido ni comparación con captura; registrar esos resultados en `006-integration-and-validation` antes de marcar cerrada.
+- [ ] EXP-T12 — Validación/alcance · depende de EXP-T01–EXP-T11 · AC-09/11 — en esta ejecución pasan `npm run lint`, `npx tsc --noEmit`, 11 tests (`node --test lib/api/http.test.mjs lib/candidates/*.test.mjs`), `npm run build` y `git diff --check`; build muestra el aviso conocido de múltiples lockfiles. La solicitud del usuario confirma inspección DevTools de GET real a 4Geeks con HTTP 200, sin aquí registrar combinaciones/fixtures ni inferir pruebas adicionales. No se cierra la tarea hasta resolver evidencia manual pendiente de EXP-T11 y verificar alcance final.
+
+### Traspaso de comprobaciones pendientes a `006-integration-and-validation`
+
+- Verificar y registrar viewport por viewport (incluidos 320/375/768/1024/1280/1440 px) que no hay overflow de página y que los filtros/cards/tabla son utilizables.
+- Ejecutar teclado/foco para filtros, botones, paginación y controles de navegación; confirmar labels, estados accesibles y `aria-busy` con lector de pantalla o inspección semántica apropiada.
+- Medir contraste WCAG 2.2 AA para texto, badges, foco/controles y estados pertinentes en claro y oscuro; la aprobación visual no es una medición.
+- Revisar tema sistema, persistencia de preferencia, hidratación/FOUC y cambio de tema en navegador.
+- Comparar con referencias visuales disponibles; registrar limitación si la captura de diseño no está disponible.
+- En integración, verificar flujos completos de URL/query, back/forward, debounce/cancelación, filtros combinados/paginación, errores, parser inválido y estados vacíos; la evidencia unitaria existente no sustituye las comprobaciones UI end-to-end/manuales ausentes.
+- Conservar evidencia segura de DevTools: usuario confirmó GET real con HTTP 200; no guardar ni registrar payloads con datos personales.
 
 La matriz AC → tareas anterior es la trazabilidad normativa. El checklist no añade AC nuevos ni cambia dependencias; solo permite marcar individualmente el avance de cada ID.
 
 ## 8. Definición de terminado
 
-Todas las tareas aplicables cerradas; AC-01–AC-11 y EXP-13/14 demostrados; rutas de archivos dentro de aprobación; typecheck/lint/build/tests registrados; visual y teclado revisados; query URL mantiene el contexto y ninguna ruta rota; errores/envelope inválido se presentan con honestidad; ningún dato de nota aparece en lista; ninguna escritura o llamada mutante al backend; ninguna dependencia nueva. La arquitectura aprobada no sustituye autorización de iniciar implementación. Si cambia un supuesto contractual o se necesita ampliar scope, parar y solicitar revisión.
+Todas las tareas aplicables cerradas; AC-01–AC-11 y EXP-13/14 demostrados; rutas de archivos dentro de aprobación; typecheck/lint/build/tests registrados; visual y teclado revisados; query URL mantiene el contexto y ninguna ruta rota; errores/envelope inválido se presentan con honestidad; ningún dato de nota aparece en lista; ninguna escritura o llamada mutante al backend; ninguna dependencia nueva. La autorización de implementación fue concedida explícitamente por el usuario. Si cambia un supuesto contractual o se necesita ampliar scope, parar y solicitar revisión.

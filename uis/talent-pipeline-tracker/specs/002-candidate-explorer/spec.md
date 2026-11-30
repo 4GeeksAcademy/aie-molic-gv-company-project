@@ -1,6 +1,6 @@
 # SPEC 002-candidate-explorer — Explorador de candidaturas
 
-- **Estado:** arquitectura aprobada; esta revisión documental no autoriza aún la implementación.
+- **Estado:** implementada; validaciones automatizadas registradas en [TASKS](tasks.md). El usuario confirmó GET real con HTTP 200 y aprobó visualmente el resultado en modo claro y oscuro. Las comprobaciones manuales granulares no confirmadas quedan para `006-integration-and-validation`.
 - **Hito:** 3 — Talent Pipeline Tracker.
 - **Aplicación:** `uis/talent-pipeline-tracker/`.
 - **Fuentes:** [REQUIREMENTS](../../docs/REQUIREMENTS.md), [API-REFERENCE](../../docs/API-REFERENCE.md), [OpenAPI](../../docs/api/openapi.json), [DESIGN](../../docs/DESIGN.md), [contexto](../../docs/CONTEXT-TALENT-PIPELINE.es.md), [SPEC/PLAN/TASKS 001](../001-foundation/).
@@ -81,9 +81,9 @@ Reemplazar la página base de Foundation por una exploración funcional de las c
 2. Case-sensitivity, búsqueda parcial y comportamiento con acentos no están confirmados; no son criterio de implementación.
 3. El contrato no define ordenación estable ni parámetro de orden; no se incorpora control de orden ni se promete orden entre páginas.
 4. `request` hereda `signal` por `RequestInit`; usar `AbortController` y un identificador de solicitud para impedir commit obsoleto. No se requiere cambiar el transporte compartido.
-5. La imagen `01-candidate-list-light.png` no pudo ser inspeccionada visualmente por limitación de la herramienta; DESIGN y referencias textuales son guía disponible. La fidelidad a la imagen deberá revisarse manualmente al implementar.
+5. La imagen `01-candidate-list-light.png` no pudo ser inspeccionada visualmente por limitación de la herramienta; DESIGN y referencias textuales son guía disponible. El usuario aprobó visualmente la interfaz implementada en modo claro y oscuro; la comparación específica con la captura/referencia sigue pendiente de evidencia en `006-integration-and-validation`.
 6. La ruta objetivo de detalle es `/candidates/[id]`; acción bloqueada hasta SPEC 003. «Nueva candidatura» permanece deshabilitada hasta SPEC 004.
 
 ## 7. Restricciones de ejecución
 
-Solo tras aprobación de SPEC/PLAN/TASKS: limitar implementación a la app y rutas enumeradas en PLAN; seguir las guías Next 16 locales antes de escribir código; sin nuevas dependencias, cambios al backend, escrituras API, otras SPEC/proyectos ni commits. Registrar resultados reales y no asumir validación manual.
+La implementación fue autorizada y ejecutada. Se registran resultados reales en TASKS; la aprobación visual general no se interpreta como ejecución de pruebas manuales granulares no confirmadas. No se realizaron escrituras API ni commits y no se inició 003.

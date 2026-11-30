@@ -1,6 +1,6 @@
 # PLAN 002-candidate-explorer — Explorador de candidaturas
 
-- **Estado:** arquitectura aprobada; actualizar documentación antes de implementación. No implementar aún.
+- **Estado:** implementado conforme al plan aprobado. `npm run lint`, `npx tsc --noEmit`, 11 Node tests, `npm run build` y `git diff --check` pasaron; el usuario confirmó GET real HTTP 200 y aprobó visualmente claro/oscuro. Ver [TASKS](tasks.md) para evidencia y validaciones granulares pendientes.
 - **Fuente normativa:** [SPEC](spec.md).
 - **Destino:** `uis/talent-pipeline-tracker/`.
 - **Dependencia:** `001-foundation` implementada; la entrega `003-candidate-detail` aún no existe.
@@ -70,7 +70,7 @@ Query canónica: `search`, `status`, `stage`, `page`; sin query = búsqueda/filt
 - Empty global vs no resultados filtrados: mensajes/acción limpiar distintos.
 - Éxito: resultados, contador contextual del API si validado, ninguna felicitación ni métricas de contratación.
 - Estado/etapa: badges existentes si sus tonos admiten semántica; etiquetas siempre visibles, fallback sin valor técnico.
-- Cumplir DESIGN para tabla/tarjetas, badges semánticos con texto y contraste, filtros etiquetados, estados async, responsive, teclado/foco, WCAG 2.2 AA y temas claro/oscuro/sistema. Verificación visual manual queda pendiente de implementación; DESIGN textual es normativo.
+- Cumplir DESIGN para tabla/tarjetas, badges semánticos con texto y contraste, filtros etiquetados, estados async, responsive, teclado/foco, WCAG 2.2 AA y temas claro/oscuro/sistema. El usuario aprobó visualmente el resultado claro/oscuro; la revisión granular de teclado, viewports, contraste y referencia se mantiene pendiente hasta contar con evidencia.
 
 ## 7. Pruebas propuestas
 
@@ -88,9 +88,13 @@ Query canónica: `search`, `status`, `stage`, `page`; sin query = búsqueda/filt
 2. API response envelope no tipada oficialmente: mantener parser y error seguro ante drift.
 3. Decisión aprobada: debounce 300 ms; URL gobierna el estado efectivo y el draft solo vive mientras espera.
 4. Decisión aprobada: eliminar `limit` de URL y enviar siempre `limit=20` a API.
-5. La captura no pudo comprobarse visualmente en este entorno; DESIGN textual gobierna y revisión visual manual queda pendiente.
+5. La captura no pudo comprobarse visualmente en este entorno; DESIGN textual gobierna. El usuario aprobó visualmente el resultado en claro/oscuro; comparación específica con la captura y QA granular quedan pendientes.
 6. El mock puede producir respuesta tardía o envelope inválido; ninguna UX debe inventar paginación ni ocultar error.
 
 ## 9. Definición de terminado
 
-La fase se completa solo cuando AC-01–AC-11 y EXP-13/14 de SPEC tienen evidencia, el listado usa exclusivamente `GET /records`, query state sobrevive navegación/recarga, no hay ruta rota, pruebas y checks reales pasan, el render es accesible/responsive en ambos temas y el diff queda dentro de rutas aprobadas. La arquitectura está aprobada; iniciar implementación requiere autorización posterior.
+La fase se completa solo cuando AC-01–AC-11 y EXP-13/14 de SPEC tienen evidencia, el listado usa exclusivamente `GET /records`, query state sobrevive navegación/recarga, no hay ruta rota, pruebas y checks reales pasan, el render es accesible/responsive en ambos temas y el diff queda dentro de rutas aprobadas. La implementación fue autorizada; la aprobación visual general y los checks automatizados constan en TASKS. Las verificaciones manuales granulares aún no evidenciadas pasan a `006-integration-and-validation`.
+
+## 10. Traspaso de validación a 006
+
+Quedan sin evidencia individual: pruebas de viewports concretos y ausencia de overflow, teclado/foco y lectores de pantalla, contraste medido por combinación en ambos temas, tema sistema/persistencia/FOUC-hidratación, comparación con capturas, y flujos UI integrados de URL/history/debounce/filtros/paginación/errores/vacíos. El GET real HTTP 200 y la aprobación visual clara/oscura fueron confirmados por el usuario; no sustituyen esas verificaciones granulares. El detalle, escrituras de negocio y cualquier comportamiento de SPEC posteriores siguen fuera de esta fase.

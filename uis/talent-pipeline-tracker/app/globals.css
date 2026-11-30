@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
   color-scheme: light;
   --canvas: #f6f5f1; --surface: #ffffff; --surface-raised: #f0f3f7;
