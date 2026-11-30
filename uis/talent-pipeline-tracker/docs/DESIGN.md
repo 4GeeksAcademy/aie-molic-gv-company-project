@@ -1,6 +1,6 @@
 # Diseño visual — TrackFlow Talent Pipeline Tracker
 
-- **Estado:** propuesta de diseño definitivo documentada; pendiente de aprobación del producto.
+- **Estado:** aprobado como referencia visual del proyecto; las capturas Stitch se conservarán intactas y su fidelidad se comprobará manualmente durante la implementación.
 - **Ámbito:** interfaz interna de gestión de candidaturas. No describe funcionalidades implementadas.
 - **Fuentes:** briefings bilingües del Hito 3, [`REQUIREMENTS.md`](./REQUIREMENTS.md), [`API-REFERENCE.md`](./API-REFERENCE.md), [`api/openapi.json`](./api/openapi.json), y referencias Stitch de [`references/`](./references/).
 - **Stack objetivo confirmado por la solicitud:** Next.js App Router, React, TypeScript y Tailwind CSS. Este documento no autoriza dependencias nuevas ni modificaciones de código.
