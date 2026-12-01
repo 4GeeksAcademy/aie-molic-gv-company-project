@@ -1,6 +1,6 @@
 # PLAN 006 — Integración y validación
 
-- **Estado:** propuesta para aprobación; esta fase no se ha ejecutado.
+- **Estado:** checks técnicos y documentación de evidencia completados; queda pendiente la validación manual de integración, responsive y accesibilidad antes de declarar cierre integral.
 - **Base:** aplicación existente Next.js App Router, React, TypeScript y Tailwind; no añadir dependencias.
 
 ## Estrategia

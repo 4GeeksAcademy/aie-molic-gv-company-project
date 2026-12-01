@@ -34,6 +34,10 @@
 
 ## 3. Inventario de archivos previsto
 
+### Evidencia posterior de integración (Hito 3 / SPEC 006)
+
+Suite final de la aplicación: 25/25 tests; TypeScript, ESLint, build y diff check pasaron. GET list/detail/notes devolvieron HTTP 200 y las escrituras se cubrieron con mocks. La validación 006 no sustituye los checks manuales pendientes ya enumerados en FND-T06–FND-T12: contraste por tema/estado, consola/hidratación, viewports, teclado/foco, tema de sistema/FOUC y comparación visual. La fase foundation conserva su estado de implementación aprobado; no se declaran esas verificaciones individuales como superadas.
+
 Solo cuando la SPEC y el plan reciban aprobación, candidatos a creación/modificación:
 
 ```text

@@ -17,3 +17,4 @@
 - `npm run build` completó correctamente; Next.js mostró advertencia de raíz inferida por múltiples lockfiles.
 - Aprobación manual confirmada únicamente para los formularios de alta y edición. No se atribuyen al desarrollador verificaciones específicas de temas, responsive, teclado ni lector de pantalla; cualquier validación global pendiente se tratará en 006.
 - `005-candidate-notes` no se inició y permanece fuera de este alcance.
+- **Actualización 006 (2026-12-01):** suite integrada 25/25, TypeScript, ESLint, build y diff check pasaron; las escrituras de alta/edición se mantuvieron en mocks. La validación manual ya declarada en 004 se conserva; no se infiere que se hayan probado POST/PUT contra API ni comprobaciones adicionales de tema, responsive o accesibilidad.

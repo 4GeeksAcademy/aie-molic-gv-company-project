@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TrackFlow Talent Pipeline Tracker
 
-## Getting Started
+A Spanish-language interface for browsing and managing candidate records through the 4Geeks Talent Tracker API. The application supports candidate search, status/stage filters, pagination, detail views, status/stage updates, candidate creation and editing, and notes within candidate details.
 
-First, run the development server:
+## Stack
+
+- Next.js App Router 16, React 19, TypeScript (strict), Tailwind CSS 4
+- Native `fetch` API client; no additional state-management library
+
+## Requirements
+
+Use Node.js and npm. Install the dependencies already declared by the project:
+
+```bash
+npm ci
+```
+
+Set the public API base URL in `.env.local`:
+
+```dotenv
+NEXT_PUBLIC_API_URL=https://playground.4geeks.com/tracker/api/v1
+```
+
+`.env.example` contains the same non-secret default. Never put credentials or secrets in `NEXT_PUBLIC_*` variables. The app connects to the external 4Geeks API; availability, CORS and server-side access policies are controlled externally.
+
+## Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>. Production commands:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## API and data handling
 
-## Learn More
+The client uses the API documented in [`docs/API-REFERENCE.md`](docs/API-REFERENCE.md). It reads candidate lists, details and notes with GET; candidate creation uses POST, profile edits use PUT, status/stage changes use PATCH, and note creation/deletion use POST/DELETE. Candidate deletion is not part of the product UI. Notes are shown only in a candidate detail. Status and stage labels are displayed in Spanish while API values and candidate position text are preserved.
 
-To learn more about Next.js, take a look at the following resources:
+OpenAPI does not fully type all list/note responses; observed shapes are parsed defensively and are not treated as stronger server guarantees.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Checks
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+node --test lib/api/*.test.mjs lib/candidates/*.test.mjs
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-## Deploy on Vercel
+HTTP write tests use mocked `fetch`; they do not modify shared API data. For milestone validation evidence and known limitations, see [`specs/006-integration-and-validation/tasks.md`](specs/006-integration-and-validation/tasks.md). Requirements and design decisions are documented in [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) and the SDD files under `specs/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Documentation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Español](README.es.md)
+- [Requirements](docs/REQUIREMENTS.md)
+- [API reference](docs/API-REFERENCE.md)
+- [Design](docs/DESIGN.md)

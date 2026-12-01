@@ -21,3 +21,4 @@
 - `git diff --check`: correcto.
 - Aprobación visual: el desarrollador indica que validó visualmente 005-candidate-notes y aprueba el resultado (2026-12-01). No se atribuyen verificaciones específicas de ambos temas, responsive, teclado o lector de pantalla.
 - No se hicieron escrituras reales contra la API. La revisión integral de integración, accesibilidad y cualquier otra comprobación global no ejecutada permanece pendiente para considerar en `006-integration-and-validation`; esta nota no inicia 006 ni declara esos checks superados.
+- **Actualización 006 (2026-12-01):** suite integrada 25/25, TypeScript, ESLint, build y diff check pasaron; GET real de notas HTTP 200; POST/DELETE solo con mocks. La verificación manual integrada y accesibilidad específica permanecen pendientes.

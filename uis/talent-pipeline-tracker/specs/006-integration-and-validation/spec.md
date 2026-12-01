@@ -1,6 +1,6 @@
 # SPEC 006 — Integración y validación
 
-- **Estado:** propuesta para aprobación; solo documentación SDD, sin ejecutar validaciones ni modificar código.
+- **Estado:** validación ejecutada parcialmente; resultados y pendientes en [TASKS](tasks.md).
 - **Aplicación:** `uis/talent-pipeline-tracker/`.
 - **Dependencias:** `001-foundation`–`005-candidate-notes`; requisitos del hito en [`REQUIREMENTS.md`](../../docs/REQUIREMENTS.md), contrato en [`API-REFERENCE.md`](../../docs/API-REFERENCE.md), diseño en [`DESIGN.md`](../../docs/DESIGN.md).
 

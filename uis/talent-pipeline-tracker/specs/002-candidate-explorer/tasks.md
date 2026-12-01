@@ -91,6 +91,8 @@ Mantener estos IDs sin renombrar; marcar `[x]` solo al completar y conservar las
 
 ### Traspaso de comprobaciones pendientes a `006-integration-and-validation`
 
+**Actualización 006 (2026-12-01):** suite final 25/25, TypeScript, ESLint, build y diff check pasaron; GET reales limitados a list/detail/notes respondieron HTTP 200. No cambia el estado de EXP-T11 ni permite cerrar EXP-T12: siguen faltando evidencias manuales enumeradas abajo y la revisión integrada final.
+
 - Verificar y registrar viewport por viewport (incluidos 320/375/768/1024/1280/1440 px) que no hay overflow de página y que los filtros/cards/tabla son utilizables.
 - Ejecutar teclado/foco para filtros, botones, paginación y controles de navegación; confirmar labels, estados accesibles y `aria-busy` con lector de pantalla o inspección semántica apropiada.
 - Medir contraste WCAG 2.2 AA para texto, badges, foco/controles y estados pertinentes en claro y oscuro; la aprobación visual no es una medición.
