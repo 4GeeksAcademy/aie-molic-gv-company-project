@@ -1,6 +1,6 @@
 # PLAN 004 — Gestión de candidaturas
 
-- **Estado:** propuesta para aprobación; no se ha implementado código.
+- **Estado:** implementado y aprobado manualmente por el desarrollador para los formularios de alta y edición.
 - **Base:** Next.js App Router, React, TypeScript y Tailwind existentes en `uis/talent-pipeline-tracker/`.
 
 ## Arquitectura
@@ -22,6 +22,8 @@ El retorno de edición será el detalle del ID conservando un `returnTo` válido
 
 - Usar `RecordCreate` como contrato de payload tanto en POST como en PUT; incluir los cinco campos requeridos. Para campos opcionales vacíos enviar `null`, no omitirlos en el objeto formado por el formulario.
 - No inferir mínimos/máximos de `experience_years`, restricciones de teléfono/URL ni límites de texto: solo requeridos y formato email declarado.
+- Aclaración implementada: `experience_years` permanece string en el draft, se valida como entero y no se castea hasta validar; vacío no se transforma en cero.
+- En fallo de POST no se reintenta automáticamente porque el resultado puede ser ambiguo y un segundo POST podría duplicar la candidatura; el feedback pide verificar el listado.
 - PUT debe ser reemplazo completo según OpenAPI; conservar todos los campos de formulario precargados aunque no hayan cambiado. No incluir `id`, timestamps, contadores, notas, `status` ni `stage`.
 - En edición cargar la respuesta de detalle; si GET falla o el payload es inválido, mostrar error con reintento y no presentar formulario vacío como si fuera editable.
 - Validar `returnTo` con helper existente; no aceptar destinos externos. Navegar tras éxito confirmado usando respuesta validada, sin `window.location`/reload.
@@ -29,4 +31,4 @@ El retorno de edición será el detalle del ID conservando un `returnTo` válido
 
 ## Validación
 
-Probar payload POST/PUT exacto, valores opcionales, precarga y preservación de campos no modificados, errores de red/HTTP y respuesta inválida, protección contra doble envío y retorno contextual. Ejecutar el comando de pruebas existente (`node --test lib/api/*.test.mjs lib/candidates/*.test.mjs`), `npx tsc --noEmit`, `npm run lint`, `npm run build` y `git diff --check`. Verificar manualmente vistas y flujos en ambos temas, responsive y accesibilidad según AC; no marcar como ejecutado antes de obtener evidencia.
+Validaciones técnicas previamente registradas: `node --test lib/**/*.test.mjs` (21 pasaron), `npx tsc --noEmit`, `npm run lint`, `npm run build` y `git diff --check` finalizaron correctamente. Las pruebas POST/PUT usan fetch mock, sin escritura real. Build mostró un aviso de Next sobre la raíz inferida debido a múltiples lockfiles. El desarrollador confirmó la validación manual de formularios de alta y edición y aprobó el resultado (2026-12-01); no se infieren comprobaciones manuales adicionales. Las verificaciones de integración/globales aún aplicables se registrarán en `006-integration-and-validation`.

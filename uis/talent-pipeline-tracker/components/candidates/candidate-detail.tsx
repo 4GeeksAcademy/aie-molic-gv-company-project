@@ -81,7 +81,7 @@ export function CandidateDetail({ id }: { id: string }) {
     <nav aria-label="Ruta de navegación" className="flex flex-wrap items-center gap-2 text-sm"><Link className="font-medium text-brand underline underline-offset-4" href={returnTo}>Candidaturas</Link><span aria-hidden="true">/</span><span aria-current="page">Detalle de candidatura</span></nav>
     <header className="flex flex-wrap items-start justify-between gap-4">
       <div className="min-w-0"><h2 className="break-words text-2xl font-semibold sm:text-3xl">{record.full_name}</h2><p className="mt-1 break-words text-muted">{record.position}</p><p className="mt-2 break-all text-sm">{record.email}</p></div>
-      <div className="flex flex-wrap gap-3"><Button disabled title="Disponible próximamente" aria-label="Editar candidatura, disponible próximamente">Editar candidatura</Button><Link href={returnTo} className="inline-flex min-h-11 items-center rounded-lg border border-border bg-surface px-4 font-semibold hover:bg-surface-raised">Volver al listado</Link></div>
+      <div className="flex flex-wrap gap-3"><Link href={`/candidates/${encodeURIComponent(String(record.id))}/edit?returnTo=${encodeURIComponent(returnTo)}`} className="inline-flex min-h-11 items-center rounded-lg bg-brand px-4 font-semibold text-white hover:opacity-90">Editar candidatura</Link><Link href={returnTo} className="inline-flex min-h-11 items-center rounded-lg border border-border bg-surface px-4 font-semibold hover:bg-surface-raised">Volver al listado</Link></div>
     </header>
     <CandidateDetailStatusStage record={record} updating={updating} message={message} onChange={(patch) => void change(patch)} />
     <CandidateDetailInfo record={record} />

@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { EmptyState, Feedback, Loading } from "@/components/ui/feedback";
 import { CandidateFilters } from "@/components/candidates/candidate-filters";
 import { CandidateList } from "@/components/candidates/candidate-list";
 import { CandidatePagination } from "@/components/candidates/candidate-pagination";
-import { isCanonicalExplorerSearch, parseExplorerQuery, serializeExplorerQuery, updateExplorerQuery } from "@/lib/candidates/explorer-query";
+import { buildExplorerReturnTo, isCanonicalExplorerSearch, parseExplorerQuery, serializeExplorerQuery, updateExplorerQuery } from "@/lib/candidates/explorer-query";
 import { listRecords } from "@/lib/candidates/list-records";
 import { isLatestRequest, scheduleDebouncedSearch } from "@/lib/candidates/explorer-async";
 import type { ObservedRecordList } from "@/types/api";
@@ -121,7 +122,7 @@ export function CandidateExplorer() {
   return <section className="grid gap-6" aria-labelledby="candidate-heading">
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div><p className="text-sm font-semibold text-brand">TrackFlow Talent</p><h2 id="candidate-heading" className="mt-1 text-2xl font-semibold sm:text-3xl">Candidaturas</h2><p className="mt-1 text-sm text-muted">Consulta y filtra las candidaturas registradas.</p></div>
-      <Button disabled title="Disponible próximamente">Nueva candidatura</Button>
+      <Link href={`/candidates/new?returnTo=${encodeURIComponent(buildExplorerReturnTo(query))}`} className="inline-flex min-h-10 items-center justify-center rounded-lg bg-brand px-4 py-2 font-medium text-white hover:opacity-90">Nueva candidatura</Link>
     </div>
     <CandidateFilters query={query} searchDraft={draft} onSearchDraftChange={scheduleSearch} onSearchCommit={commitSearch} pending={debouncing} onFilterChange={(patch) => { cancelDebounce.current?.(); setPendingSearch(""); navigate(updateExplorerQuery(parseExplorerQuery(new URLSearchParams(window.location.search)), patch)); }} onClear={clear} />
     {error && <Feedback tone="error"><div className="flex flex-wrap items-center justify-between gap-3"><p>No se pudieron cargar las candidaturas. {error}</p><Button variant="secondary" onClick={retry}>Reintentar</Button></div></Feedback>}

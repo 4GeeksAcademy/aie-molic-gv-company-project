@@ -1,6 +1,6 @@
 # SPEC 004 — Gestión de candidaturas
 
-- **Estado:** propuesta para aprobación; documentación SDD solamente.
+- **Estado:** implementada y aprobada por el desarrollador tras validación manual de los formularios de alta y edición.
 - **Aplicación:** `uis/talent-pipeline-tracker/`.
 - **Dependencias:** `002-candidate-explorer`, `003-candidate-detail`; contrato `RecordCreate` / `RecordOut` en `docs/api/openapi.json` y `types/records.ts`.
 
@@ -14,8 +14,10 @@ Permitir registrar candidaturas con `POST /records` y editar una candidatura exi
 - `/candidates/new` presentará el formulario vacío y enviará POST JSON `RecordCreate`; `/candidates/[id]/edit` cargará el registro y precargará esos mismos campos.
 - La edición enviará PUT con todos los campos requeridos por `RecordCreate`, manteniendo valores originales no modificados. No usará PATCH para el perfil ni incluirá `status`/`stage` en el payload de perfil.
 - La validación local comprobará campos obligatorios y formato email; opcionales vacíos se representarán como `null` en el payload. Los textos recibidos, incluidos `position`, no se traducen ni normalizan.
+- `experience_years` se mantiene como texto durante la edición y debe ser un entero; un valor vacío o fraccionario es inválido y nunca se convierte automáticamente en cero.
 - «Nueva candidatura» desde listado y navegación lateral abrirá el alta; «Editar candidatura» desde detalle abrirá edición. El formulario tendrá cancelar con retorno contextual: listado desde alta y detalle desde edición, preservando `returnTo` del listado cuando exista.
 - Estados de carga inicial, envío, éxito y error serán visibles y accesibles. Se impedirán envíos duplicados; ante error se conservarán los valores y se permitirá corregir/reintentar.
+- Ante fallo ambiguo de POST no se reenvía automáticamente: se informa que el resultado no pudo confirmarse y que se debe verificar antes de crear otra candidatura para evitar duplicados.
 - Tras éxito confirmado, se reflejará la respuesta de API mediante navegación cliente, sin recarga completa. Alta permitirá volver al listado o abrir detalle; edición retornará al detalle actualizado.
 
 ## Criterios de aceptación
@@ -33,3 +35,9 @@ Permitir registrar candidaturas con `POST /records` y editar una candidatura exi
 ## Fuera de alcance
 
 Notas (SPEC 005), cambios de `status`/`stage` fuera del PATCH existente en detalle, eliminación de candidaturas, autenticación, nuevos campos/endpoints, cambios backend, carga de archivos CV, dependencias nuevas, escrituras reales durante pruebas y cualquier implementación de código antes de aprobar esta SPEC.
+
+## Cierre y seguimiento
+
+- El desarrollador confirmó la validación manual de los formularios de alta y edición y aprobó el resultado (2026-12-01).
+- Para `006-integration-and-validation` se dejan las validaciones de integración/globales que correspondan a esa fase. Esta aprobación no afirma verificaciones manuales adicionales (por ejemplo, ambos temas, responsive, teclado o lector de pantalla), salvo que se documenten allí con evidencia específica.
+- `005-candidate-notes` permanece fuera de alcance y no se inició.

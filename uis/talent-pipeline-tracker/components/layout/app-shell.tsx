@@ -1,23 +1,23 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ThemeSelector } from "./theme-selector";
 
-const links = [{ label: "Candidaturas", href: "/" }, { label: "Nueva candidatura", href: null }];
+const links = [{ label: "Candidaturas", href: "/" }, { label: "Nueva candidatura", href: "/candidates/new" }];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const activeLabel = pathname === "/" ? "Candidaturas" : pathname.startsWith("/candidates/") ? "Detalle de candidatura" : "Inicio";
+  const activeLabel = pathname === "/" ? "Candidaturas" : pathname === "/candidates/new" ? "Nueva candidatura" : pathname.endsWith("/edit") ? "Editar candidatura" : pathname.startsWith("/candidates/") ? "Detalle de candidatura" : "Inicio";
   const nav = (mobile = false) => (
     <nav aria-label="Navegación principal" className="grid gap-2">
-      {links.map((link) => link.href ? <a key={link.label} href={link.href}
+      {links.map((link) => <Link key={link.label} href={link.href}
         className={`rounded-lg px-4 py-3 text-sm ${pathname === link.href ? "bg-white/15 text-white" : "text-slate-200"}`}>
         <span aria-current={pathname === link.href ? "page" : undefined}>{link.label}</span>
-      </a> : <span key={link.label} title={`${link.label}: disponible próximamente`}
-        className="rounded-lg px-4 py-3 text-sm text-slate-400" aria-disabled="true">{link.label}<span className="sr-only">, disponible próximamente</span></span>)}
+      </Link>)}
       {mobile && <button className="mt-2 rounded-lg border border-white/30 px-4 py-2 text-left text-white" onClick={() => setMenuOpen(false)}>Cerrar menú</button>}
     </nav>
   );
