@@ -1,6 +1,6 @@
 # SPEC 005 — Notas de candidatura
 
-- **Estado:** aprobado e implementado; validación detallada en [TASKS](tasks.md).
+- **Estado:** implementado y aprobado visualmente por el desarrollador (2026-12-01); verificaciones y límites en [TASKS](tasks.md).
 - **Aplicación:** `uis/talent-pipeline-tracker/`.
 - **Dependencias:** `003-candidate-detail`; contrato y observaciones en [`API-REFERENCE.md`](../../docs/API-REFERENCE.md), [`openapi.json`](../../docs/api/openapi.json) y [`DESIGN.md`](../../docs/DESIGN.md).
 
@@ -28,7 +28,7 @@ Habilitar consulta, creación y eliminación individual de notas dentro del deta
 - **AC-04:** POST/DELETE ambiguos no se reenvían; se ejecuta GET de reconciliación y se comunica resultado incierto cuando corresponda.
 - **AC-05:** Contenido y fecha disponible se muestran sin atribuir metadata no respaldada; no hay edición de nota.
 - **AC-06:** Tests de GET/POST/DELETE usan fetch mock; no se realizan escrituras reales en API compartida.
-- **AC-07:** Interfaz coherente con diseño, temas, español, responsive y accesibilidad del proyecto; su verificación se registra con evidencia.
+- **AC-07:** Interfaz coherente con diseño, temas, español, responsive y accesibilidad del proyecto; el desarrollador confirmó la validación visual y aprobó el resultado (2026-12-01). Esta aprobación no atribuye verificaciones específicas de ambos temas, responsive, teclado o lector de pantalla que no fueron reportadas por separado.
 
 ## Fuera de alcance
 

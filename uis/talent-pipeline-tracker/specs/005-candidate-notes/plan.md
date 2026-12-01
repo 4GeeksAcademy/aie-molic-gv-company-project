@@ -1,6 +1,6 @@
 # PLAN 005 — Notas de candidatura
 
-- **Estado:** implementado; checklist y resultados en [TASKS](tasks.md).
+- **Estado:** implementado y aprobado visualmente por el desarrollador el 2026-12-01; validaciones y pendientes en [TASKS](tasks.md).
 - **Base:** Next.js App Router, React, TypeScript y Tailwind existentes.
 
 ## Arquitectura y decisiones
@@ -22,4 +22,4 @@
 
 ## Validación planificada
 
-Ejecutar tests nuevos y existentes, `npx tsc --noEmit`, `npm run lint`, `npm run build` y `git diff --check`. Confirmar con mocks endpoint, método, body y cardinalidad de escrituras; incluir respuestas HTTP/red inválidas, 204 de DELETE y GET de reconciliación. La validación visual/manual en detalle, ambos temas, responsive y accesibilidad se registra solo tras evidencia; las comprobaciones globales restantes corresponden a `006-integration-and-validation`.
+Verificación automatizada ejecutada: 25 tests nuevos y existentes aprobados; `npx tsc --noEmit`, `npm run lint`, `npm run build` y `git diff --check` correctos. El build conserva el aviso de Next sobre raíz inferida por múltiples lockfiles. El desarrollador validó visualmente 005 y aprobó el resultado (2026-12-01); no se registran como realizadas pruebas concretas de tema claro/oscuro, breakpoints, teclado o lector de pantalla porque no se informaron separadamente. Las comprobaciones de integración y validación globales pendientes se deben considerar en 006, sin atribuirlas a esta implementación.
