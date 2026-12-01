@@ -1,6 +1,6 @@
 # SPEC 005 — Notas de candidatura
 
-- **Estado:** propuesta para aprobación; documentación SDD solamente.
+- **Estado:** aprobado e implementado; validación detallada en [TASKS](tasks.md).
 - **Aplicación:** `uis/talent-pipeline-tracker/`.
 - **Dependencias:** `003-candidate-detail`; contrato y observaciones en [`API-REFERENCE.md`](../../docs/API-REFERENCE.md), [`openapi.json`](../../docs/api/openapi.json) y [`DESIGN.md`](../../docs/DESIGN.md).
 
@@ -16,7 +16,8 @@ Habilitar consulta, creación y eliminación individual de notas dentro del deta
 - Mostrar contenido y fecha cuando la respuesta los proporcione. No inventar autor, avatar, categoría ni otra metadata; no ofrecer edición de notas.
 - Las notas y su contenido son visibles exclusivamente en el detalle. Tras operación confirmada, actualizar la lista sin recarga completa.
 - Mostrar estados de carga, lista vacía, éxito y error; permitir reintentar lecturas fallidas. Si falla la creación, conservar el texto.
-- Evitar envíos duplicados y no reintentar automáticamente escrituras. Si el resultado de POST o DELETE es ambiguo, consultar nuevamente las notas para reconciliar la vista e informar si el resultado no pudo confirmarse.
+- Evitar envíos duplicados y no reintentar automáticamente escrituras. Después de cada creación/eliminación confirmada, consultar nuevamente las notas con GET. Un error de ese GET se comunica como fallo de refresco, no como fallo de escritura y nunca repite el POST/DELETE.
+- Si el resultado de POST o DELETE es ambiguo, consultar nuevamente las notas para reconciliar la vista e informar si el resultado no pudo confirmarse; nunca repetir automáticamente la escritura.
 - Mantener interfaz en español y reutilizar componentes, tokens, temas y patrones responsive/accesibles del proyecto.
 
 ## Criterios de aceptación

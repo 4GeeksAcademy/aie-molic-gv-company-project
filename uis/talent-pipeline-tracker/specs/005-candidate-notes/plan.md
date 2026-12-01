@@ -1,6 +1,6 @@
 # PLAN 005 — Notas de candidatura
 
-- **Estado:** propuesta para aprobación; no se ha implementado código.
+- **Estado:** implementado; checklist y resultados en [TASKS](tasks.md).
 - **Base:** Next.js App Router, React, TypeScript y Tailwind existentes.
 
 ## Arquitectura y decisiones
@@ -8,8 +8,9 @@
 - Integrar una sección cliente `CandidateNotes` en `components/candidates/candidate-detail.tsx`; mantener consultas/escrituras limitadas a esa vista.
 - Reutilizar `request` (`lib/api/http.ts`), los tipos `NoteOut`/`NoteCreate` y `parseObservedNoteList` existentes. El OpenAPI declara respuestas de notas sin esquema tipado; `data`/`meta`, `id`, `record_id`, `content` y `created_at` son forma observada y no garantía completa del servidor. La fecha solo se representa si existe un valor disponible y válido.
 - GET carga notas; fallo ofrece reintento. POST serializa solo `{content}` después de validar `trim().length > 0`; no enviar el contenido recortado salvo que se acuerde: preservar el texto original ingresado.
-- POST y DELETE usan guardas contra doble envío. Ninguna escritura tiene retry automático. Ante fallo de resultado incierto, volver a consultar GET para reconciliar; no afirmar éxito solo por la lectura. Mantener texto en fallos de POST. DELETE se inicia solo tras confirmación; en fallo ambiguo conservar la nota si GET la muestra.
-- Después de respuesta satisfactoria de escritura, actualizar datos localmente sin recarga; se puede hacer GET de reconciliación tras resultado ambiguo, no repetir POST/DELETE.
+- POST y DELETE comparten una guarda contra escrituras simultáneas. Ninguna escritura tiene retry automático. Ante fallo de resultado incierto, volver a consultar GET para reconciliar y comunicar que la escritura no pudo confirmarse; no reenviar POST/DELETE. Mantener texto en fallos de POST.
+- Después de cada respuesta satisfactoria de escritura, ejecutar obligatoriamente GET. Separar estado de escritura y de refresco: un fallo de GET posterior no se comunica como fallo de escritura ni puede disparar otro POST/DELETE. Evitar que respuestas GET antiguas reemplacen estado más reciente.
+- DELETE se inicia solo tras confirmación accesible; fallo ambiguo también se reconcilia mediante GET.
 - Confirmación de borrado con botón cancelar y acción destructiva nombrada, gestionando foco según los patrones existentes; usar controles semánticos, feedback anunciable y estilos semánticos en ambos temas.
 - No incorporar dependencias ni modificar otros proyectos. No ejecutar escrituras reales.
 
@@ -17,7 +18,7 @@
 
 - Modificar `components/candidates/candidate-detail.tsx` o extraer `components/candidates/candidate-notes.tsx`.
 - Añadir helper API específico en `lib/candidates/` solo si encapsular endpoints mejora la separación existente.
-- Añadir tests `node:test` con `globalThis.fetch` mock para GET, POST y DELETE, validación y reconciliación de escrituras ambiguas; no requieren paquetes nuevos.
+- Añadir tests `node:test` con `globalThis.fetch` mock para GET, POST y DELETE, payload inválido, error HTTP, 204, y cardinalidad de una sola escritura; no requieren paquetes nuevos.
 
 ## Validación planificada
 

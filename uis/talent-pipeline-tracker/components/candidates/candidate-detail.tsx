@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CandidateDetailInfo } from "@/components/candidates/candidate-detail-info";
 import { CandidateDetailStatusStage } from "@/components/candidates/candidate-detail-status-stage";
+import { CandidateNotes } from "@/components/candidates/candidate-notes";
 import { Button } from "@/components/ui/button";
 import { EmptyState, Loading } from "@/components/ui/feedback";
 import { fetchRecord } from "@/lib/candidates/detail-record";
@@ -85,6 +86,6 @@ export function CandidateDetail({ id }: { id: string }) {
     </header>
     <CandidateDetailStatusStage record={record} updating={updating} message={message} onChange={(patch) => void change(patch)} />
     <CandidateDetailInfo record={record} />
-    <section className="grid gap-2 rounded-xl border border-border bg-surface p-5 sm:p-6" aria-labelledby="notes-title"><h2 id="notes-title" className="text-lg font-semibold">Notas internas</h2><p className="text-sm text-muted">La gestión de notas estará disponible próximamente.</p></section>
+    <CandidateNotes recordId={String(record.id)} />
   </div>;
 }

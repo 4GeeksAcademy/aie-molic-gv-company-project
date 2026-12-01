@@ -1,13 +1,22 @@
 # TASKS 005 — Notas de candidatura
 
-- **Estado:** propuesta; pendiente de aprobación antes de implementar.
+- **Estado:** implementación completada; validación automatizada completada. Verificación visual/manual pendiente.
 - **Referencias:** [SPEC](spec.md) · [PLAN](plan.md).
 
 ## Checklist
 
-1. [ ] Revisar contrato/types/parser existente y acordar integración de la sección funcional en detalle; registrar límites de respuesta observada. **Depende de:** aprobación de 005. **AC:** 01, 05.
-2. [ ] Implementar carga GET, estados loading/vacío/error/reintento y listado exclusivo en detalle, mostrando solo contenido y fecha disponibles. **Depende de:** 1. **AC:** 01, 05, 07.
-3. [ ] Implementar formulario POST con validación no vacío/no whitespace, prevención de duplicados, feedback y conservación del texto ante fallo. **Depende de:** 2. **AC:** 02.
-4. [ ] Implementar DELETE individual con confirmación accesible, prevención de duplicados y actualización del listado. **Depende de:** 2. **AC:** 03.
-5. [ ] Implementar reconciliación GET ante resultados ambiguos de POST/DELETE sin reintentar escrituras; cubrir GET/POST/DELETE y errores con fetch mocks. **Depende de:** 3–4. **AC:** 04, 06.
-6. [ ] Ejecutar suite, TypeScript, ESLint, build y `git diff --check`; verificar UI con evidencia disponible y registrar validaciones globales pendientes para 006. **Depende de:** 1–5. **AC:** 06, 07.
+1. [x] Revisar contrato/types/parser existente y acordar integración de la sección funcional en detalle; registrar límites de respuesta observada. **AC:** 01, 05.
+2. [x] Implementar carga GET, estados loading/vacío/error/reintento y listado exclusivo en detalle, mostrando contenido y fecha. **AC:** 01, 05.
+3. [x] Implementar formulario POST con validación no vacío/no whitespace, prevención de duplicados, feedback y conservación del texto ante fallo. **AC:** 02.
+4. [x] Implementar DELETE individual con confirmación accesible, prevención de duplicados y actualización del listado. **AC:** 03.
+5. [x] Implementar GET obligatorio después de escritura confirmada y reconciliación ante resultado ambiguo sin reintentar escrituras; cubrir GET/POST/DELETE con fetch mocks. **AC:** 04, 06.
+6. [x] Ejecutar suite, TypeScript, ESLint, build y `git diff --check`. **Pendiente manual:** revisar visualmente detalle, ambos temas, responsive y flujo de teclado/lector de pantalla; no se marca AC-07 como validado visualmente. **AC:** 06.
+
+## Resultados comprobados
+
+- `node --test lib/**/*.test.mjs`: 25 tests aprobados, 0 fallidos.
+- `npx tsc --noEmit`: correcto.
+- `npm run lint`: correcto.
+- `npm run build`: correcto; persiste el aviso conocido de raíz Turbopack por múltiples lockfiles.
+- `git diff --check`: correcto.
+- No se hicieron escrituras reales contra la API. La comprobación manual visual y las verificaciones globales de integración de 006 siguen fuera de esta ejecución.
