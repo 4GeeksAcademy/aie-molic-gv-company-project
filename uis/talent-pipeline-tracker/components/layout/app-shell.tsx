@@ -10,7 +10,7 @@ const links = [{ label: "Candidaturas", href: "/" }, { label: "Nueva candidatura
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const activeLabel = pathname === "/" ? "Candidaturas" : "Inicio";
+  const activeLabel = pathname === "/" ? "Candidaturas" : pathname.startsWith("/candidates/") ? "Detalle de candidatura" : "Inicio";
   const nav = (mobile = false) => (
     <nav aria-label="Navegación principal" className="grid gap-2">
       {links.map((link) => link.href ? <a key={link.label} href={link.href}

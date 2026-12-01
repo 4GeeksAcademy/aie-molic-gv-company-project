@@ -1,6 +1,6 @@
 # SPEC 003-candidate-detail — Detalle de candidatura
 
-- **Estado:** propuesta para revisión.
+- **Estado:** implementada; verificaciones técnicas repetidas y pasadas. El usuario aprobó manualmente el resultado visual. Concurrencia, responsive granular y accesibilidad quedan pendientes de evidencia para `006-integration-and-validation`.
 - **Aplicación:** `uis/talent-pipeline-tracker/`.
 - **Fuentes:** [REQUIREMENTS](../../docs/REQUIREMENTS.md), [API-REFERENCE](../../docs/API-REFERENCE.md), [OpenAPI](../../docs/api/openapi.json), [DESIGN](../../docs/DESIGN.md), [SPEC 001](../001-foundation/spec.md), [SPEC 002](../002-candidate-explorer/spec.md).
 - **Dependencias:** `002-candidate-explorer` (reutiliza tipos, parser, cliente HTTP, dominio, Badge, layout, tema, helpers de retorno).
@@ -76,7 +76,12 @@ Añadir la vista de detalle de una candidatura en `/candidates/[id]` con consult
 - `id` como `number | string` en TypeScript; usar `encodeURIComponent(String(id))` en la URL.
 - PATCH no probado contra API real. Tests con mock fetch; primera llamada real en entorno controlado.
 
-## 5. Riesgos y decisiones abiertas
+## 5. Riesgos, resultados y traspaso a 006
+
+- Verificado: 17/17 tests, TypeScript, ESLint, build y `git diff --check` pasan. El build conserva el aviso no bloqueante de Next.js por múltiples lockfiles.
+- Ajustes confirmados: cabecera de `/candidates/[id]` con «Detalle de candidatura» y badges de etapa con los tonos semánticos del listado.
+- Aprobación visual general manual confirmada por el usuario; no equivale a comprobaciones individuales.
+- Para `006-integration-and-validation` quedan pendientes, sin resultados atribuidos: exclusión de PATCH concurrentes; revisión responsive por viewports definidos; accesibilidad (teclado/foco, etiquetas/ARIA y contraste medido).
 
 1. PATCH real no probado: si la API rechaza body parcial, adaptar envío.
 2. Sin 404 declarado en OpenAPI: `response.ok` falso → error genérico que cubre 404.

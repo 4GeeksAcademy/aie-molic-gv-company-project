@@ -1,6 +1,6 @@
 # PLAN 003-candidate-detail — Detalle de candidatura
 
-- **Estado:** propuesta para revisión.
+- **Estado:** implementado y validado técnicamente; el usuario aprobó el resultado visual. Las comprobaciones específicas no verificadas se traspasan a `006-integration-and-validation`.
 - **Especificaciones:** [spec.md](spec.md), [spec 002](../002-candidate-explorer/spec.md).
 - **Tareas:** [tasks.md](tasks.md).
 - **Base:** `001-foundation` y `002-candidate-explorer` implementados y aprobados.
@@ -98,7 +98,13 @@ Layout responsive (columnas simples en móvil, grid en escritorio). Reutiliza te
 2. **Integración**: navegación listado → detalle → retorno con `returnTo`.
 3. **Final**: `npx tsc --noEmit`, `npm run lint`, `npm run build`, verificación responsive y temas.
 
-## 4. Referencias
+## 4. Resultado de implementación y traspaso
+
+- La cabecera de `/candidates/[id]` muestra «Detalle de candidatura» y los badges de etapa usan los tonos semánticos del listado.
+- Última validación: 17/17 tests, `npx tsc --noEmit`, `npm run lint`, `npm run build` y `git diff --check` pasaron. El build mantiene el aviso existente de múltiples lockfiles.
+- Aprobación visual general confirmada por el usuario. Para `006-integration-and-validation` quedan pendientes las pruebas de concurrencia, responsive por viewport y accesibilidad con teclado/foco, etiquetas/ARIA y contraste medido.
+
+## 5. Referencias
 
 - [REQUIREMENTS](../../docs/REQUIREMENTS.md), [API-REFERENCE](../../docs/API-REFERENCE.md), [DESIGN](../../docs/DESIGN.md)
 - [SPEC 001](../001-foundation/spec.md), [SPEC 002](../002-candidate-explorer/spec.md)

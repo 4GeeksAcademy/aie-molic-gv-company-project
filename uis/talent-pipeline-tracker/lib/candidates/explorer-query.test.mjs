@@ -36,7 +36,9 @@ test("serializes only effective state and applies filters with page reset", () =
 
 test("return context is restricted to normalized internal listing URLs", () => {
   const query = { search: "Ana", status: "received", stage: "", page: 2 };
-  assert.equal(buildExplorerReturnTo(query), "/?search=Ana&status=received&page=2");
+  const returnTo = buildExplorerReturnTo(query);
+  assert.equal(returnTo, "/?search=Ana&status=received&page=2");
+  assert.equal(validateExplorerReturnTo(returnTo), returnTo);
   assert.equal(validateExplorerReturnTo("//evil.example/path"), "/");
   assert.equal(validateExplorerReturnTo("https://evil.example"), "/");
   assert.equal(validateExplorerReturnTo("/?search=Ana&page=2&limit=1"), "/?search=Ana&page=2");
