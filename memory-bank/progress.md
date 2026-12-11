@@ -1,6 +1,31 @@
 # Progreso del proyecto
 
+## Hito 3 — 006 Integración y validación (actualizado 2026-12-01)
+
+- REQUIREMENTS.md RF-01–RF-13, criterios de evaluación y referencias API/Design fueron revisados. La UI implementa las rutas para explorar, detalle, alta, edición y notas según el inventario de código y SDD 002–005; esta inspección no equivale a recorrido integral manual.
+- Evidencia de lectura real, sin guardar datos personales: `GET /records?page=1&limit=1`, `GET /records/{id}` y `GET /records/{id}/notes` respondieron HTTP 200. El listado expuso el envelope observado y notas en su elemento; ese comportamiento no se eleva a garantía contractual. No se ejecutaron POST/PUT/PATCH/DELETE reales.
+- Los tests locales cubren HTTP y lógica de POST, PUT, PATCH y DELETE mediante `fetch` mock. Suite: 25/25; `npx tsc --noEmit`, `npm run lint`, `npm run build` y `git diff --check` pasaron. Build emite warning de Next por lockfiles en raíz y app/raíz inferida; no se alteró configuración ni lockfiles.
+- `.env.example` versionado contiene solo la URL pública esperada; `git check-ignore -v .env.local` confirma que `.env.local` está ignorado. Barrido limitado de asignaciones habituales tipo secret/password/token no halló coincidencias; no constituye auditoría exhaustiva de secretos.
+- Sin defectos comprobados que requirieran cambios de código. README inglés y español se actualizaron. No se añadieron dependencias, commits ni pushes.
+- Pendiente de aprobación final: recorridos manuales integrales en navegador; viewports 320/375/768/1024/1280/1440; tema de sistema, persistencia/FOUC; teclado/foco y lector de pantalla; medición de contraste WCAG en ambos temas/estados; comparación visual con Stitch. La aprobación visual previa por hitos se conserva, pero no sustituye estas pruebas específicas. Ver [`TASKS 006`](../uis/talent-pipeline-tracker/specs/006-integration-and-validation/tasks.md).
+- La matriz de REQUIREMENTS.md §9 fue trasladada a TASKS 006 con los 10 criterios originales y evidencia/limitación por criterio. Su trazabilidad está completa, pero la demostración UI integrada de varios criterios es parcial: no declarar cumplimiento integral hasta ejecutar los recorridos manuales pendientes.
+
 ## Estado actual
+
+### 004 — Gestión de candidaturas (actualizado 2026-12-01)
+
+- Implementadas en `uis/talent-pipeline-tracker/` las rutas de alta `/candidates/new` y edición `/candidates/[id]/edit`, formulario compartido, precarga GET, POST/PUT mediante el cliente existente y enlaces desde listado, sidebar y detalle. `PATCH` de estado/etapa permanece separado.
+- Validación: `experience_years` se conserva como texto mientras se edita y solo acepta entero no vacío; PUT forma el `RecordCreate` completo con valores precargados y no incluye `status`/`stage`. POST ambiguo no se reintenta y muestra aviso para evitar duplicados.
+- Evidencia: suite Node con mocks pasó (21 tests); `npx tsc --noEmit`, `npm run lint`, `npm run build` y `git diff --check` pasaron. Build emite aviso de Next sobre múltiples lockfiles/raíz inferida. Sin escrituras API reales, dependencias nuevas, commits ni pushes.
+- El desarrollador confirmó haber validado manualmente los formularios de alta y edición y aprobó el resultado (2026-12-01). No se atribuyen otras verificaciones manuales (temas, responsive, teclado o lector de pantalla) sin confirmación específica.
+- Registrar en `006-integration-and-validation` las validaciones de integración/globales aún pertinentes. `005-candidate-notes` no se inició. En esta actualización solo se modificó documentación; no se modificó código fuente ni se realizó commit.
+
+### 005 — Notas de candidatura (actualizado 2026-12-01)
+
+- Implementada en `uis/talent-pipeline-tracker/`: consulta, creación y eliminación de notas dentro del detalle, con validación de contenido, prevención de escrituras simultáneas, confirmación de borrado y GET obligatorio después de escrituras confirmadas. Los fallos ambiguos se reconcilian con GET sin repetir escrituras; se distingue una escritura confirmada de un fallo posterior de refresco.
+- Verificación automatizada: `node --test lib/**/*.test.mjs` pasó (25 tests, 0 fallidos); `npx tsc --noEmit`, `npm run lint`, `npm run build` y `git diff --check` pasaron. Build mantiene el aviso de raíz Turbopack inferida por múltiples lockfiles. No se realizaron escrituras reales en la API.
+- El desarrollador confirmó haber validado visualmente `005-candidate-notes` y aprobó el resultado (2026-12-01). No se atribuyen pruebas manuales específicas de ambos temas, responsive, teclado o lector de pantalla, al no haberse informado individualmente.
+- Considerar en `006-integration-and-validation` la verificación global de integración, accesibilidad y demás validaciones pendientes que correspondan; no se inició 006 ni se declara superada ninguna prueba no realizada. Sin commit en esta actualización.
 
 ### Playground interno de utilidades (2026-11-17)
 
